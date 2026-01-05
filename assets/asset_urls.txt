@@ -1,0 +1,31 @@
+# FSG Website Assets
+
+## Logo
+https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/FSG_HorizontalLogo_Light-1920w.png
+
+## Hero Background Image
+https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Utah+Arches+-+1-1920w.jpg
+
+## Trip Card Images
+- Hermit Loop: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/gc_hermit_loop_backpacking_1-1920w.jpg
+- Boulder Mail Trail: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Boulder-Mail-Trail---1-optimized-1920w.jpg
+- Vogelsang: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Vogelsang-Peak-Loop--1-optimized-1920w.jpg
+- Grand Canyon: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Grand+Canyon+Hiking+Tours-1920w.jpg
+
+## Destination Images
+- Grand Canyon: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Grand+Canyon+Hiking+Tours-1920w.jpg
+- Utah: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Utah+Hiking+Tours-1920w.jpeg
+- Yosemite: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Yosemite+Backpacking+Trips-1920w.jpeg
+- Sedona: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/utah_zion_canyon_view-1920w.jpg
+- Machu Picchu: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Machu+Picchu+view-1920w.jpeg
+
+## Other Images
+- Hikers: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/happy_hikers_utah-1920w.JPEG
+- Backpacking: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/GC-Tours_backpacking-1920w.jpg
+- Women's Adventures: https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/girls_adventure-1920w.jpg
+
+## Brand Colors (from current site)
+- Primary Green (CTA border): #4A7C59 (forest green)
+- Button background: transparent with green border
+- Text: White on dark backgrounds
+- Accent: rgb(163, 75, 39) - rust/terracotta color

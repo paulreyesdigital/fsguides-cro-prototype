@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Season Guides - CRO Optimized Homepage Prototype v3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* FSG Brand Colors */
+        :root {
+            --fsg-orange: #A34B27;
+            --fsg-orange-dark: #8a3f21;
+            --fsg-orange-light: #c45a2f;
+            --fsg-yellow: #FFF300;
+            --fsg-cream: #FAEEE3;
+            --fsg-cream-alt: #FBEDDF;
+            --fsg-dark: #272234;
+            --fsg-dark-alt: #34394D;
+            --fsg-tan: #D2AD85;
+            --fsg-beige: #D0CAB8;
+            --fsg-text: #333333;
+            --fsg-text-light: #5E5E5E;
+            --fsg-success: #2D8B4E;
+            --fsg-urgency: #D64545;
+        }
+
+        /* ===== URGENCY BANNER ===== */
+        .urgency-banner {
+            background: linear-gradient(90deg, var(--fsg-orange) 0%, var(--fsg-orange-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .urgency-banner strong {
+            color: var(--fsg-yellow);
+        }
+
+        /* ===== STICKY HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(39, 34, 52, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--fsg-yellow);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .phone:hover {
+            color: var(--fsg-yellow);
+        }
+
+        .btn-header {
+            background: var(--fsg-orange);
+            color: #FFFFFF;
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-header:hover {
+            background: var(--fsg-orange-dark);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            background: linear-gradient(to right, rgba(39, 34, 52, 0.75) 0%, rgba(39, 34, 52, 0.4) 50%, rgba(0,0,0,0.2) 100%), 
+                        url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Utah+Arches+-+1-1920w.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .hero-tagline-wrapper {
+            display: flex;
+            align-items: stretch;
+            margin-bottom: 20px;
+        }
+
+        .hero-tagline-line {
+            width: 4px;
+            background: var(--fsg-yellow);
+            margin-right: 16px;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+            font-style: italic;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #FFFFFF;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 520px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .btn-hero-primary {
+            background: var(--fsg-orange);
+            color: #FFFFFF;
+            padding: 18px 36px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 2px solid var(--fsg-orange);
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--fsg-orange-dark);
+            border-color: var(--fsg-orange-dark);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            padding: 18px 36px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 2px solid #FFFFFF;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-secondary:hover {
+            background: #FFFFFF;
+            color: var(--fsg-dark);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-trust-item .stars {
+            color: var(--fsg-yellow);
+            font-size: 16px;
+        }
+
+        .hero-urgency {
+            background: rgba(214, 69, 69, 0.9);
+            color: white;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 16px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar {
+            background: var(--fsg-cream);
+            padding: 40px;
+        }
+
+        .trust-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trust-item-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--fsg-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .trust-item-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--fsg-dark);
+        }
+
+        .trust-item-label {
+            font-size: 14px;
+            color: var(--fsg-text-light);
+            font-weight: 500;
+        }
+
+        /* ===== FEATURED TRIPS ===== */
+        .featured-trips {
+            padding: 100px 40px;
+            background: #FFFFFF;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 600;
+            color: var(--fsg-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--fsg-text-light);
+        }
+
+        .section-header .urgency-text {
+            color: var(--fsg-urgency);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .trips-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .trip-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E2DC;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+        }
+
+        .trip-card-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .trip-card-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .trip-card-badge {
+            background: var(--fsg-orange);
+            color: white;
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trip-card-badge.urgency {
+            background: var(--fsg-urgency);
+        }
+
+        .trip-card-badge.popular {
+            background: var(--fsg-success);
+        }
+
+        .trip-card-content {
+            padding: 24px;
+        }
+
+        .trip-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--fsg-dark);
+            margin-bottom: 4px;
+        }
+
+        .trip-card-location {
+            font-size: 14px;
+            color: var(--fsg-text-light);
+            margin-bottom: 12px;
+        }
+
+        .trip-card-next-date {
+            font-size: 12px;
+            color: var(--fsg-success);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .trip-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #E5E2DC;
+        }
+
+        .trip-card-duration {
+            font-size: 14px;
+            color: var(--fsg-text-light);
+            font-weight: 500;
+        }
+
+        .trip-card-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--fsg-orange);
+        }
+
+        .trip-card-social-proof {
+            font-size: 12px;
+            color: var(--fsg-text-light);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trip-card-rating span {
+            color: var(--fsg-yellow);
+            text-shadow: 0 0 1px #999;
+        }
+
+        .trip-card-booked {
+            color: var(--fsg-success);
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fsg-orange);
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 12px;
+            border: 2px solid var(--fsg-orange);
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: var(--fsg-orange);
+            color: #FFFFFF;
+        }
+
+        .btn-primary {
+            background: var(--fsg-orange);
+            color: #FFFFFF;
+            padding: 16px 36px;
+            font-weight: 700;
+            font-size: 13px;
+            border: 2px solid var(--fsg-orange);
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--fsg-orange-dark);
+            border-color: var(--fsg-orange-dark);
+        }
+
+        .view-all-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ===== WHY CHOOSE FSG ===== */
+        .why-choose {
+            padding: 100px 40px;
+            background: var(--fsg-cream);
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .benefit-card {
+            background: #FFFFFF;
+            padding: 36px 28px;
+            border: 1px solid #E5E2DC;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .benefit-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--fsg-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+
+        .benefit-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--fsg-dark);
+            margin-bottom: 10px;
+        }
+
+        .benefit-stat {
+            font-size: 14px;
+            color: var(--fsg-orange);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .benefit-description {
+            font-size: 14px;
+            color: var(--fsg-text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 100px 40px;
+            background: #FFFFFF;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: var(--fsg-cream);
+            padding: 32px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--fsg-yellow);
+        }
+
+        .testimonial-stars {
+            color: var(--fsg-yellow);
+            font-size: 20px;
+            margin-bottom: 16px;
+            text-shadow: 0 0 1px #999;
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-style: italic;
+            color: var(--fsg-dark);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-size: 13px;
+            color: var(--fsg-text-light);
+            font-weight: 500;
+        }
+
+        .testimonial-author strong {
+            color: var(--fsg-dark);
+        }
+
+        .testimonial-trip {
+            font-size: 12px;
+            color: var(--fsg-orange);
+            margin-top: 4px;
+        }
+
+        .reviews-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            padding: 100px 40px;
+            background: var(--fsg-cream);
+        }
+
+        .faq-grid {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #FFFFFF;
+            margin-bottom: 16px;
+            border: 1px solid #E5E2DC;
+        }
+
+        .faq-question {
+            padding: 24px 28px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--fsg-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--fsg-orange);
+            font-weight: 400;
+        }
+
+        .faq-answer {
+            padding: 0 28px 24px;
+            font-size: 15px;
+            color: var(--fsg-text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== DESTINATIONS ===== */
+        .destinations {
+            padding: 100px 40px;
+            background: #FFFFFF;
+        }
+
+        .destinations-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .destination-card {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: scale(1.02);
+        }
+
+        .destination-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(39, 34, 52, 0.9) 0%, rgba(39, 34, 52, 0.3) 50%, transparent 100%);
+        }
+
+        .destination-card-content {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            color: white;
+        }
+
+        .destination-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .destination-card-meta {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .destination-card-price {
+            color: var(--fsg-yellow);
+            font-weight: 600;
+        }
+
+        /* ===== EMAIL CAPTURE ===== */
+        .email-capture {
+            padding: 80px 40px;
+            background: var(--fsg-dark);
+            text-align: center;
+        }
+
+        .email-capture h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .email-capture .value-prop {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 8px;
+        }
+
+        .email-capture .value-list {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 28px;
+        }
+
+        .email-capture .value-list span {
+            margin: 0 12px;
+        }
+
+        .email-form {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .email-form button {
+            padding: 18px 32px;
+            background: var(--fsg-orange);
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .email-form button:hover {
+            background: var(--fsg-orange-dark);
+        }
+
+        .email-privacy {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--fsg-dark);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 70px 40px 30px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand img {
+            height: 45px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--fsg-yellow);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-bottom a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            margin: 0 16px;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--fsg-yellow);
+        }
+
+        /* ===== STICKY MOBILE CTA ===== */
+        .sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--fsg-dark);
+            padding: 16px 20px;
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        .sticky-cta-inner {
+            display: flex;
+            gap: 12px;
+        }
+
+        .sticky-cta a {
+            flex: 1;
+            text-align: center;
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sticky-cta .btn-sticky-primary {
+            background: var(--fsg-orange);
+            color: white;
+            border: none;
+        }
+
+        .sticky-cta .btn-sticky-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* ===== PROTOTYPE BADGE ===== */
+        .prototype-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--fsg-orange);
+            color: white;
+            padding: 12px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .trips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .destinations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+            }
+            .nav {
+                display: none;
+            }
+            .hero {
+                padding: 0 24px;
+                padding-top: 80px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            .hero-subtitle {
+                font-size: 15px;
+            }
+            .hero-cta-group {
+                flex-direction: column;
+            }
+            .hero-cta-group a {
+                text-align: center;
+            }
+            .trust-bar-inner {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .trips-grid,
+            .benefits-grid,
+            .testimonials-grid,
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .email-form {
+                flex-direction: column;
+            }
+            .section-header h2 {
+                font-size: 30px;
+            }
+            .sticky-cta {
+                display: block;
+            }
+            .prototype-badge {
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PROTOTYPE BADGE -->
+    <div class="prototype-badge">CRO Optimized v3</div>
+
+    <!-- URGENCY BANNER -->
+    <div class="urgency-banner">
+        🔥 <strong>2026 Trips Filling Fast</strong> — 40% of spring departures already booked. Reserve your spot today!
+    </div>
+
+    <!-- STICKY HEADER -->
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/FSG_HorizontalLogo_Light-1920w.png" alt="Four Season Guides">
+        </a>
+        <nav class="nav">
+            <a href="#">Destinations</a>
+            <a href="#">Activities</a>
+            <a href="#">Planning Your Trip</a>
+            <a href="#">About Us</a>
+        </nav>
+        <div class="header-right">
+            <a href="tel:+19285251552" class="phone">(928) 525-1552</a>
+            <a href="#" class="btn-header">Reserve Your Trip</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tagline-wrapper">
+                <div class="hero-tagline-line"></div>
+                <p class="hero-tagline">Real. Meaningful. Adventures.</p>
+            </div>
+            <h1>Expert-Led Small Group Hiking Tours</h1>
+            <p class="hero-subtitle">Disconnect from the noise. Reconnect with what matters. We handle every detail—permits, gear, meals, logistics—so you can focus on the experience of a lifetime.</p>
+            
+            <div class="hero-cta-group">
+                <a href="#" class="btn-hero-primary">Find Your Perfect Trip →</a>
+                <a href="#" class="btn-hero-secondary">📋 Take the Trip Quiz</a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="hero-trust-item">
+                    <span class="stars">★★★★★</span> 5.0 Rating
+                </div>
+                <div class="hero-trust-item">283+ Google Reviews</div>
+                <div class="hero-trust-item">✓ 25+ Years Experience</div>
+                <div class="hero-trust-item">✓ Max 8-10 Per Group</div>
+            </div>
+
+            <div class="hero-urgency">
+                ⚡ Only 3 spots left on our March Grand Canyon trip
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-item">
+                <div class="trust-item-icon">⭐</div>
+                <div class="trust-item-value">5.0</div>
+                <div class="trust-item-label">283+ Verified Reviews</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">📅</div>
+                <div class="trust-item-value">5,000+</div>
+                <div class="trust-item-label">Adventurers Guided</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">👥</div>
+                <div class="trust-item-value">8-10</div>
+                <div class="trust-item-label">Max Group Size</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">✓</div>
+                <div class="trust-item-value">100%</div>
+                <div class="trust-item-label">All-Inclusive Pricing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED TRIPS -->
+    <section class="featured-trips">
+        <div class="section-header">
+            <h2>Our Most Popular Adventures</h2>
+            <p>Hand-picked favorites for 2026</p>
+            <p class="urgency-text">🔥 Spring trips are 40% booked — don't miss out!</p>
+        </div>
+        <div class="trips-grid">
+            <div class="trip-card">
+                <div class="trip-card-image" style="background-image: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/gc_hermit_loop_backpacking_1-1920w.jpg');">
+                    <div class="trip-card-badges">
+                        <span class="trip-card-badge popular">Most Popular</span>
+                        <span class="trip-card-badge urgency">3 Spots Left</span>
+                    </div>
+                </div>
+                <div class="trip-card-content">
+                    <h3 class="trip-card-title">Hermit Loop</h3>
+                    <p class="trip-card-location">Grand Canyon, AZ</p>
+                    <p class="trip-card-next-date">Next available: March 15, 2026</p>
+                    <div class="trip-card-meta">
+                        <span class="trip-card-duration">5 Days</span>
+                        <span class="trip-card-price">From $1,495</span>
+                    </div>
+                    <div class="trip-card-social-proof">
+                        <span class="trip-card-rating"><span>★★★★★</span> 5.0 (47)</span>
+                        <span class="trip-card-booked">Booked 8x this week</span>
+                    </div>
+                    <a href="#" class="btn-secondary">View Trip Details</a>
+                </div>
+            </div>
+            <div class="trip-card">
+                <div class="trip-card-image" style="background-image: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Boulder-Mail-Trail---1-optimized-1920w.jpg');">
+                    <div class="trip-card-badges">
+                        <span class="trip-card-badge">Guide Favorite</span>
+                    </div>
+                </div>
+                <div class="trip-card-content">
+                    <h3 class="trip-card-title">Boulder Mail Trail</h3>
+                    <p class="trip-card-location">Utah</p>
+                    <p class="trip-card-next-date">Next available: April 2, 2026</p>
+                    <div class="trip-card-meta">
+                        <span class="trip-card-duration">4 Days</span>
+                        <span class="trip-card-price">From $1,395</span>
+                    </div>
+                    <div class="trip-card-social-proof">
+                        <span class="trip-card-rating"><span>★★★★★</span> 5.0 (32)</span>
+                        <span class="trip-card-booked">Booked 5x this week</span>
+                    </div>
+                    <a href="#" class="btn-secondary">View Trip Details</a>
+                </div>
+            </div>
+            <div class="trip-card">
+                <div class="trip-card-image" style="background-image: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Grand+Canyon+Hiking+Tours-1920w.jpg');">
+                    <div class="trip-card-badges">
+                        <span class="trip-card-badge">Iconic</span>
+                        <span class="trip-card-badge urgency">5 Spots Left</span>
+                    </div>
+                </div>
+                <div class="trip-card-content">
+                    <h3 class="trip-card-title">Rim to Rim</h3>
+                    <p class="trip-card-location">Grand Canyon, AZ</p>
+                    <p class="trip-card-next-date">Next available: March 22, 2026</p>
+                    <div class="trip-card-meta">
+                        <span class="trip-card-duration">3 Days</span>
+                        <span class="trip-card-price">From $1,295</span>
+                    </div>
+                    <div class="trip-card-social-proof">
+                        <span class="trip-card-rating"><span>★★★★★</span> 5.0 (89)</span>
+                        <span class="trip-card-booked">Booked 12x this week</span>
+                    </div>
+                    <a href="#" class="btn-secondary">View Trip Details</a>
+                </div>
+            </div>
+            <div class="trip-card">
+                <div class="trip-card-image" style="background-image: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Vogelsang-Peak-Loop--1-optimized-1920w.jpg');">
+                    <div class="trip-card-badges">
+                        <span class="trip-card-badge">New for 2026</span>
+                    </div>
+                </div>
+                <div class="trip-card-content">
+                    <h3 class="trip-card-title">Vogelsang Alpine Loop</h3>
+                    <p class="trip-card-location">Yosemite, CA</p>
+                    <p class="trip-card-next-date">Next available: June 8, 2026</p>
+                    <div class="trip-card-meta">
+                        <span class="trip-card-duration">4 Days</span>
+                        <span class="trip-card-price">From $1,595</span>
+                    </div>
+                    <div class="trip-card-social-proof">
+                        <span class="trip-card-rating"><span>★★★★★</span> 5.0 (28)</span>
+                        <span class="trip-card-booked">Booked 3x this week</span>
+                    </div>
+                    <a href="#" class="btn-secondary">View Trip Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="view-all-container">
+            <a href="#" class="btn-primary">View All 30+ Trips</a>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE FSG -->
+    <section class="why-choose">
+        <div class="section-header">
+            <h2>Why Choose Four Season Guides?</h2>
+            <p>What makes us different from other tour operators</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">📅</div>
+                <h3 class="benefit-title">Proven Track Record</h3>
+                <p class="benefit-stat">5,000+ adventurers since 1999</p>
+                <p class="benefit-description">Over 25 years of guiding hikers through the Southwest's most iconic landscapes. We know these trails like the back of our hand.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">👥</div>
+                <h3 class="benefit-title">Intimate Small Groups</h3>
+                <p class="benefit-stat">Max 8-10 people per trip</p>
+                <p class="benefit-description">Unlike big tour companies with 20+ people, our small groups mean personal attention, flexibility, and a more connected experience.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3 class="benefit-title">Expert Local Guides</h3>
+                <p class="benefit-stat">Average 10+ years experience</p>
+                <p class="benefit-description">Our guides live here. They know the hidden gems, the best campsites, and the stories behind every rock formation.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3 class="benefit-title">Truly All-Inclusive</h3>
+                <p class="benefit-stat">No hidden fees, ever</p>
+                <p class="benefit-description">Meals, permits, transportation, expert guidance—everything included. The price you see is the price you pay.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎒</div>
+                <h3 class="benefit-title">Gear Provided Free</h3>
+                <p class="benefit-stat">$500+ value included</p>
+                <p class="benefit-description">Quality backpacking and camping gear at no extra cost. Just bring your hiking boots—we've got the rest covered.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔄</div>
+                <h3 class="benefit-title">Flexible Cancellation</h3>
+                <p class="benefit-stat">Full refund up to 60 days out</p>
+                <p class="benefit-description">Plans change. We get it. That's why we offer flexible cancellation policies that put your peace of mind first.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What Our Adventurers Say</h2>
+            <p>Real reviews from real hikers</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-quote">"This was a life-changing experience. The attention to detail and expertise made FSG stand out. I've done trips with other companies—this was on another level."</p>
+                <p class="testimonial-author"><strong>Melissa H.</strong></p>
+                <p class="testimonial-trip">Grand Canyon Rim-to-Rim • Oct 2025</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-quote">"As a solo female traveler, I felt completely safe and welcomed. The guides were knowledgeable, the food was incredible, and the views were unforgettable."</p>
+                <p class="testimonial-author"><strong>Sarah K.</strong></p>
+                <p class="testimonial-trip">Utah Backpacking • Sept 2025</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-quote">"I was nervous about my fitness level, but the guides were patient and encouraging. They made sure everyone felt included. Already booked my next trip!"</p>
+                <p class="testimonial-author"><strong>David M.</strong></p>
+                <p class="testimonial-trip">Hermit Loop • May 2025</p>
+            </div>
+        </div>
+        <div class="reviews-link">
+            <a href="#" class="btn-primary">Read All 283+ Reviews</a>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="section-header">
+            <h2>Common Questions</h2>
+            <p>Everything you need to know before booking</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">What if I'm not an experienced hiker?</div>
+                <div class="faq-answer">No problem! We offer trips for all fitness levels, from beginner-friendly day hikes to challenging multi-day backpacking adventures. Our guides will help you find the perfect trip for your experience level, and we provide training guides to help you prepare.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What's included in the price?</div>
+                <div class="faq-answer">Everything! All meals during the trip, permits and park fees, camping/backpacking gear (tents, sleeping bags, pads), transportation during the trip, and expert guide services. You just need to bring your hiking boots, clothes, and personal items.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What's your cancellation policy?</div>
+                <div class="faq-answer">We offer full refunds for cancellations made 60+ days before your trip. Cancellations 30-59 days out receive a 50% refund or full credit toward a future trip. We also strongly recommend trip insurance for added peace of mind.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How do I know which trip is right for me?</div>
+                <div class="faq-answer">Take our free Trip Finder Quiz! It takes 2 minutes and matches you with trips based on your fitness level, interests, and schedule. Or call us at (928) 525-1552—we love helping people find their perfect adventure.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations">
+        <div class="section-header">
+            <h2>Explore by Destination</h2>
+            <p>Find your next adventure</p>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Grand+Canyon+Hiking+Tours-1920w.jpg') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">Grand Canyon</h3>
+                    <p class="destination-card-meta">12 Trips • <span class="destination-card-price">From $1,295</span></p>
+                </div>
+            </div>
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Utah+Hiking+Tours-1920w.jpeg') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">Utah</h3>
+                    <p class="destination-card-meta">8 Trips • <span class="destination-card-price">From $1,395</span></p>
+                </div>
+            </div>
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/utah_zion_canyon_view-1920w.jpg') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">Sedona</h3>
+                    <p class="destination-card-meta">6 Trips • <span class="destination-card-price">From $995</span></p>
+                </div>
+            </div>
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Yosemite+Backpacking+Trips-1920w.jpeg') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">Yosemite</h3>
+                    <p class="destination-card-meta">4 Trips • <span class="destination-card-price">From $1,495</span></p>
+                </div>
+            </div>
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/Machu+Picchu+view-1920w.jpeg') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">International</h3>
+                    <p class="destination-card-meta">Peru & Alps • <span class="destination-card-price">From $2,995</span></p>
+                </div>
+            </div>
+            <div class="destination-card" style="background: url('https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/happy_hikers_utah-1920w.JPEG') center/cover;">
+                <div class="destination-card-content">
+                    <h3 class="destination-card-title">Custom Trips</h3>
+                    <p class="destination-card-meta">Design Your Own Adventure</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMAIL CAPTURE -->
+    <section class="email-capture">
+        <h2>Get Your Free 2026 Trip Planning Guide</h2>
+        <p class="value-prop">Plus weekly trip highlights, insider tips, and exclusive early-bird discounts.</p>
+        <p class="value-list">
+            <span>📖 Trip Planning Guide</span>
+            <span>💰 $100 Off First Trip</span>
+            <span>🎯 Early Access to New Trips</span>
+        </p>
+        <form class="email-form">
+            <input type="email" placeholder="Enter your email address">
+            <button type="submit">Get Free Guide</button>
+        </form>
+        <p class="email-privacy">Join 10,000+ adventurers. Unsubscribe anytime.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="https://lirp.cdn-website.com/187bdbcb/dms3rep/multi/opt/FSG_HorizontalLogo_Light-1920w.png" alt="Four Season Guides">
+                <p>Based in Flagstaff, Arizona. Guiding adventurers through the Southwest's most iconic landscapes since 1999.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#">Grand Canyon</a></li>
+                    <li><a href="#">Utah</a></li>
+                    <li><a href="#">Sedona</a></li>
+                    <li><a href="#">Yosemite</a></li>
+                    <li><a href="#">International</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Activities</h4>
+                <ul>
+                    <li><a href="#">Backpacking</a></li>
+                    <li><a href="#">Basecamp</a></li>
+                    <li><a href="#">Lodge-Based</a></li>
+                    <li><a href="#">Women's Adventures</a></li>
+                    <li><a href="#">Custom Trips</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Trip Difficulties</a></li>
+                    <li><a href="#">Training Guide</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+19285251552">(928) 525-1552</a></li>
+                    <li><a href="mailto:info@fsguides.com">info@fsguides.com</a></li>
+                    <li><a href="#">Contact Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Four Season Guides. All rights reserved.</p>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Trip Insurance</a>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="sticky-cta">
+        <div class="sticky-cta-inner">
+            <a href="#" class="btn-sticky-primary">Find Your Trip</a>
+            <a href="tel:+19285251552" class="btn-sticky-secondary">Call Us</a>
+        </div>
+    </div>
+
+</body>
+</html>
